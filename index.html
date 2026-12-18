@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KEDAI KOPIKU NANTI – Street coffee & nongkrong malam</title>
+<link rel="icon" href="https://i.ibb.co.com/Z1RPNPmM/KOPIKUNANTI-LOGO.jpg">
+<meta name="description" content="Kopi dan buat kamu yang menanti. Street coffee outdoor, mulai Rp13.000. Buka 18.00 – 00.00 WIB.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== 1. WARNA & FONT (ubah di sini) ===== */
+:root{
+  --cream:#F8F5F0; --cream-2:#EFE9E0; --line:#E0D6C8;
+  --espresso:#4A2C18; --brown:#6B3E26; --amber:#D99B52; --amber-dk:#9A5F1C;
+  --ink:#1E1A17; --muted:#5E544B;
+  --serif:'Newsreader',Georgia,serif; --sans:'Figtree',system-ui,sans-serif;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+section{padding:84px 0}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;color:var(--espresso)}
+h2{font-size:clamp(2rem,4.5vw,3rem);margin-bottom:12px}
+.lead{color:var(--muted);max-width:52ch}
+
+/* ===== Tombol ===== */
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:600;font-size:.98rem;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit;transition:background .2s,color .2s,transform .2s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--espresso);color:var(--cream)}
+.btn-primary:hover{background:var(--brown)}
+.btn-ghost{border-color:var(--espresso);color:var(--espresso);background:transparent}
+.btn-ghost:hover{background:var(--espresso);color:var(--cream)}
+
+/* ===== 2. NAVBAR ===== */
+.nav{position:sticky;top:0;z-index:50;background:rgba(248,245,240,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{font-family:var(--serif);font-weight:600;font-size:1.25rem;letter-spacing:.06em;color:var(--espresso);text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand-mark{width:36px;height:36px;border-radius:10px;object-fit:cover;border:1px solid var(--line)}
+.nav ul{display:flex;gap:28px;list-style:none}
+.nav ul a{text-decoration:none;font-weight:500;color:var(--muted);transition:color .2s}
+.nav ul a:hover{color:var(--espresso)}
+.nav .btn{padding:10px 18px;font-size:.9rem}
+@media(max-width:760px){.nav ul{display:none}}
+@media(max-width:480px){.brand{font-size:.92rem;letter-spacing:.02em;gap:8px}.nav .btn{padding:9px 14px;font-size:.82rem}}
+
+/* ===== 3. HERO ===== */
+.hero{padding:56px 0 84px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--cream-2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.88rem;font-weight:500;color:var(--brown);margin-bottom:22px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.hero h1{font-size:clamp(2.6rem,6.5vw,4.6rem);letter-spacing:-.02em;margin-bottom:20px}
+.hero h1 em{font-weight:400}
+.hero p{font-size:1.1rem;color:var(--muted);max-width:44ch;margin-bottom:30px}
+.hero p strong{color:var(--ink)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+/* Panel malam dengan lampu gantung (elemen utama) */
+.night{position:relative;aspect-ratio:4/5;border-radius:24px;background:linear-gradient(180deg,#2A190E 0%,var(--espresso) 70%,#5A3520 100%);overflow:hidden;display:flex;align-items:flex-end;padding:28px;color:var(--cream)}
+.night .lamps{position:absolute;top:18px;left:0;right:0;height:90px}
+.night .lamps span{position:absolute;width:12px;height:12px;border-radius:50%;background:#FFD79A;box-shadow:0 0 18px 8px rgba(217,155,82,.55);animation:glow 4s ease-in-out infinite}
+.night .lamps svg{position:absolute;inset:0;width:100%;height:100%}
+@keyframes glow{50%{opacity:.65;box-shadow:0 0 10px 4px rgba(217,155,82,.35)}}
+.night .time{position:relative}
+.night .time b{display:block;font-family:var(--serif);font-size:clamp(2.4rem,5vw,3.4rem);font-weight:400;line-height:1}
+.night .time small{display:block;margin-top:8px;color:#E6D3BC;font-size:.95rem}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.night{aspect-ratio:16/10}}
+
+/* ===== 4. MENU ===== */
+.menu{background:var(--cream-2)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 32px}
+.chip{border:1.5px solid var(--espresso);background:transparent;color:var(--espresso);padding:8px 18px;border-radius:999px;font:500 .92rem var(--sans);cursor:pointer;transition:background .2s,color .2s}
+.chip[aria-pressed="true"],.chip:hover{background:var(--espresso);color:var(--cream)}
+.grid-menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.item{background:var(--cream);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:8px}
+.item[hidden]{display:none}
+.item .tag{font-size:.85rem;color:var(--amber-dk);font-weight:600}
+.item h3{font-size:1.45rem}
+.item p{color:var(--muted);font-size:.96rem;flex:1}
+.price{font-weight:600;font-size:1.1rem;padding-top:10px;border-top:1px dashed var(--line)}
+.note{margin-top:26px;font-size:.92rem;color:var(--muted)}
+
+/* ===== 5. SUASANA (galeri) ===== */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:180px;gap:14px;margin-top:32px}
+.shot{position:relative;border-radius:var(--r);overflow:hidden;background:linear-gradient(160deg,var(--brown),var(--espresso))}
+.shot:nth-child(1){grid-column:span 2;grid-row:span 2}
+.shot:nth-child(4){grid-column:span 2}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;color:#fff;font-size:.92rem;background:linear-gradient(transparent,rgba(30,26,23,.78))}
+@media(max-width:760px){.gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}.shot:nth-child(1){grid-column:span 2}.shot:nth-child(4){grid-column:span 2;grid-row:auto}}
+
+/* ===== 6. LOKASI ===== */
+.visit{background:var(--espresso);color:var(--cream)}
+.visit h2{color:var(--cream)}
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.visit .lead{color:#DCCBB6}
+.info{background:rgba(248,245,240,.07);border:1px solid rgba(248,245,240,.18);border-radius:var(--r);padding:28px}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:12px 22px;margin-bottom:24px}
+.info dt{color:#CDB89F}
+.info dd{font-weight:500}
+.visit .btn-primary{background:var(--amber);color:var(--ink)}
+.visit .btn-primary:hover{background:#E5AB66}
+.visit .btn-ghost{border-color:var(--cream);color:var(--cream)}
+.visit .btn-ghost:hover{background:var(--cream);color:var(--espresso)}
+@media(max-width:820px){.visit .wrap{grid-template-columns:1fr}}
+
+/* ===== FOOTER ===== */
+footer{background:#2A190E;color:#D8C7B2;padding:52px 0 28px;font-size:.95rem}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;margin-bottom:36px}
+footer h3{color:var(--cream);font-size:1.15rem;margin-bottom:10px}
+footer a{text-decoration:none;color:#F0DEC7}
+footer a:hover{text-decoration:underline}
+footer .copy{border-top:1px solid rgba(248,245,240,.15);padding-top:20px;font-size:.88rem}
+@media(max-width:760px){footer .cols{grid-template-columns:1fr}}
+
+/* Animasi hanya jika tidak dimatikan oleh pengguna */
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== 2. NAVBAR ===== -->
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="KEDAI KOPIKU NANTI, ke atas"><img class="brand-mark" src="https://i.ibb.co.com/Z1RPNPmM/KOPIKUNANTI-LOGO.jpg" alt="" width="36" height="36">KEDAI KOPIKU NANTI</a>
+    <nav aria-label="Navigasi utama"><ul>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#suasana">Suasana</a></li>
+      <li><a href="#lokasi">Lokasi</a></li>
+    </ul></nav>
+    <a class="btn btn-primary" data-wa href="#" target="_blank" rel="noopener">Pesan via IG / WA</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- ===== 3. HERO ===== -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="badge"><i aria-hidden="true"></i>Street coffee outdoor, malam hari</span>
+      <h1>Kopi dan buat kamu yang <em>menanti.</em></h1>
+      <p>Mulai dari <strong>Rp13.000</strong>. Buka setiap hari <strong>18.00 – 00.00 WIB</strong>. Duduk santai di bawah lampu gantung.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#menu">Lihat Menu</a>
+        <a class="btn btn-ghost" data-wa href="#" target="_blank" rel="noopener">Pesan Sekarang</a>
+      </div>
+    </div>
+    <div class="night" role="img" aria-label="Ilustrasi lampu gantung hangat di malam hari">
+      <div class="lamps" aria-hidden="true">
+        <svg viewBox="0 0 400 90" preserveAspectRatio="none"><path d="M0 12 Q100 80 200 30 T400 14" fill="none" stroke="#7A5A3E" stroke-width="1.5"/></svg>
+        <span style="left:10%;top:36px;animation-delay:0s"></span>
+        <span style="left:27%;top:52px;animation-delay:.8s"></span>
+        <span style="left:45%;top:42px;animation-delay:1.6s"></span>
+        <span style="left:63%;top:30px;animation-delay:2.4s"></span>
+        <span style="left:81%;top:26px;animation-delay:3.2s"></span>
+      </div>
+      <div class="time"><b>18.00 – 00.00</b><small>Kami buka saat langit mulai gelap.</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4. MENU =====
+  Edit menu di bawah: ubah nama, deskripsi, harga. data-cat = botolan | signature | non-coffee -->
+<section class="menu" id="menu">
+  <div class="wrap">
+    <h2>Menu pilihan</h2>
+    <p class="lead">Racikan sederhana yang enak ditemani obrolan panjang.</p>
+    <div class="filters" role="group" aria-label="Filter kategori menu">
+      <button class="chip" data-filter="all" aria-pressed="true">Semua</button>
+      <button class="chip" data-filter="botolan" aria-pressed="false">Botolan</button>
+      <button class="chip" data-filter="signature" aria-pressed="false">Signature</button>
+      <button class="chip" data-filter="non-coffee" aria-pressed="false">Non-Coffee</button>
+    </div>
+    <div class="grid-menu">
+      <article class="item" data-cat="signature">
+        <span class="tag">Favorit</span><h3>Kopi Susu Gula Aren</h3>
+        <p>Espresso, susu segar, dan gula aren. Manis yang pas.</p><div class="price">Rp13.000</div>
+      </article>
+      <article class="item" data-cat="botolan">
+        <span class="tag">Botolan</span><h3>Kopi Susu Botolan</h3>
+        <p>Dibawa pulang atau dibagi bersama. Siap diminum dingin.</p><div class="price">Rp25.000</div>
+      </article>
+      <article class="item" data-cat="signature">
+        <span class="tag">Signature</span><h3>Signature Latte</h3>
+        <p>Latte racikan kami dengan rasa karamel yang lembut.</p><div class="price">Rp20.000</div>
+      </article>
+      <article class="item" data-cat="signature">
+        <span class="tag">Manual Brew</span><h3>Manual Brew</h3>
+        <p>Seduh tangan, rasa bersih. Tanyakan biji yang tersedia hari ini.</p><div class="price">Rp18.000</div>
+      </article>
+      <article class="item" data-cat="non-coffee">
+        <span class="tag">Non-Coffee</span><h3>Cokelat Dingin</h3>
+        <p>Cokelat pekat dan susu, untuk yang tidak minum kopi.</p><div class="price">Rp15.000</div>
+      </article>
+    </div>
+    <p class="note">Harga dan ketersediaan dapat berubah. Tanyakan menu terbaru lewat Instagram atau WhatsApp.</p>
+  </div>
+</section>
+
+<!-- ===== 5. SUASANA =====
+  Ganti foto: ubah alamat src pada tiap gambar (bisa link ibb.co atau file lokal). Jika gambar gagal dimuat, tampil warna cokelat. -->
+<section id="suasana">
+  <div class="wrap">
+    <h2>Suasana nongkrong</h2>
+    <p class="lead">Booth kayu, lampu hangat, dan tempat duduk yang santai.</p>
+    <div class="gallery">
+      <figure class="shot"><img src="https://i.ibb.co.com/TD9HH0nD/Whats-App-Image-2026-12-18-at-22-58-56.jpg" alt="Suasana KEDAI KOPIKU NANTI: suasana malam di kedai" loading="lazy" onerror="this.remove()"><figcaption>Suasana malam di kedai</figcaption></figure>
+      <figure class="shot"><img src="https://i.ibb.co.com/h1Hjd5GG/Whats-App-Image-2026-12-18-at-22-58-55.jpg" alt="Suasana KEDAI KOPIKU NANTI: kumpul bersama" loading="lazy" onerror="this.remove()"><figcaption>Kumpul bersama</figcaption></figure>
+      <figure class="shot"><img src="https://i.ibb.co.com/Pv82VB0P/Whats-App-Image-2026-12-18-at-23-06-24.jpg" alt="Suasana KEDAI KOPIKU NANTI: malam yang hangat" loading="lazy" onerror="this.remove()"><figcaption>Malam yang hangat</figcaption></figure>
+      <figure class="shot"><img src="https://i.ibb.co.com/4ZZfzDYM/FOTO-SANTAI-KOPIKU.jpg" alt="Suasana KEDAI KOPIKU NANTI: nongkrong santai" loading="lazy" onerror="this.remove()"><figcaption>Nongkrong santai</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6. LOKASI ===== -->
+<section class="visit" id="lokasi">
+  <div class="wrap">
+    <div>
+      <h2>Datang dan duduk dulu</h2>
+      <p class="lead">Area outdoor, beralaskan lesehan dan kursi lipat. Bawa teman, bawa cerita.</p>
+    </div>
+    <div class="info">
+      <dl>
+        <dt>Jam buka</dt><dd>18.00 – 00.00 WIB</dd>
+        <dt>Suasana</dt><dd>Outdoor, malam hari</dd>
+        <dt>Alamat</dt><dd id="addr">Alamat lengkap</dd>
+        <dt>Instagram</dt><dd><a id="igText" href="#" target="_blank" rel="noopener">@kopiku.nanti</a></dd>
+      </dl>
+      <div class="cta-row">
+        <a class="btn btn-primary" id="mapBtn" href="#" target="_blank" rel="noopener">Arahkan ke peta</a>
+        <a class="btn btn-ghost" id="igBtn" href="#" target="_blank" rel="noopener">Buka Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h3>KEDAI KOPIKU NANTI</h3><p>Street coffee untuk nongkrong malam. Kopi dan buat kamu yang menanti.</p></div>
+      <div><h3>Jam operasional</h3><p>Setiap hari<br>18.00 – 00.00 WIB</p></div>
+      <div><h3>Kontak</h3><p><a data-wa href="#" target="_blank" rel="noopener">WhatsApp +62 856-5088-0138</a><br><a data-ig href="#" target="_blank" rel="noopener">Instagram @kopiku.nanti</a></p></div>
+    </div>
+    <p class="copy">&copy; <span id="yr">2026</span> KEDAI KOPIKU NANTI. Semua hak dilindungi.</p>
+  </div>
+</footer>
+
+<script>
+/* ===== PENGATURAN (ubah data di sini saja) ===== */
+const CONFIG = {
+  instagram: "kopiku.nanti",
+  whatsapp: "6285650880138",              // nomor WA format 62..., tanpa + atau spasi
+  waMessage: "Halo KEDAI KOPIKU NANTI, saya mau pesan.",
+  address: "Alamat lengkap KEDAI KOPIKU NANTI, Kota", // GANTI dengan alamat asli
+  mapQuery: "KEDAI KOPIKU NANTI"                // GANTI: nama tempat / koordinat, mis. "-0.0263,109.3425"
+};
+
+const ig = "https://instagram.com/" + CONFIG.instagram;
+const wa = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.waMessage);
+document.querySelectorAll("[data-wa]").forEach(a => a.href = wa);
+document.querySelectorAll("[data-ig]").forEach(a => a.href = ig);
+document.getElementById("igText").href = ig;
+document.getElementById("igBtn").href = ig;
+document.getElementById("addr").textContent = CONFIG.address;
+document.getElementById("mapBtn").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.mapQuery);
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+/* Filter kategori menu */
+const chips = document.querySelectorAll(".chip");
+const items = document.querySelectorAll(".item");
+chips.forEach(chip => chip.addEventListener("click", () => {
+  chips.forEach(c => c.setAttribute("aria-pressed", c === chip));
+  const f = chip.dataset.filter;
+  items.forEach(it => it.hidden = !(f === "all" || it.dataset.cat === f));
+}));
+</script>
+</body>
+</html>

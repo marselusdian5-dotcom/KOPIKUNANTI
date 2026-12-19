@@ -76,13 +76,17 @@ h2{font-size:clamp(2rem,4.5vw,3rem);margin-bottom:12px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 32px}
 .chip{border:1.5px solid var(--espresso);background:transparent;color:var(--espresso);padding:8px 18px;border-radius:999px;font:500 .92rem var(--sans);cursor:pointer;transition:background .2s,color .2s}
 .chip[aria-pressed="true"],.chip:hover{background:var(--espresso);color:var(--cream)}
-.grid-menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
-.item{background:var(--cream);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:8px}
-.item[hidden]{display:none}
-.item .tag{font-size:.85rem;color:var(--amber-dk);font-weight:600}
-.item h3{font-size:1.45rem}
-.item p{color:var(--muted);font-size:.96rem;flex:1}
-.price{font-weight:600;font-size:1.1rem;padding-top:10px;border-top:1px dashed var(--line)}
+.board{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;align-items:start}
+.group{background:var(--cream);border:1px solid var(--line);border-radius:var(--r);padding:26px 26px 14px}
+.group[hidden]{display:none}
+.group h3{font-size:1.6rem;margin-bottom:2px}
+.group .sub{font-size:.9rem;color:var(--muted);margin-bottom:12px}
+.group ul{list-style:none}
+.group li{display:flex;align-items:baseline;gap:10px;padding:9px 0}
+.group .n{font-weight:500}
+.group .d{flex:1;border-bottom:1.5px dotted var(--line);transform:translateY(-4px)}
+.group .p{font-weight:600;color:var(--espresso);white-space:nowrap}
+@media(max-width:820px){.board{grid-template-columns:1fr}}
 .note{margin-top:26px;font-size:.92rem;color:var(--muted)}
 
 /* ===== 5. SUASANA (galeri) ===== */
@@ -165,7 +169,7 @@ footer .copy{border-top:1px solid rgba(248,245,240,.15);padding-top:20px;font-si
 </section>
 
 <!-- ===== 4. MENU =====
-  Edit menu di bawah: ubah nama, deskripsi, harga. data-cat = botolan | signature | non-coffee -->
+  Edit menu: ubah nama dan harga pada <li>. Kategori filter diatur lewat data-cat pada tiap grup. -->
 <section class="menu" id="menu">
   <div class="wrap">
     <h2>Menu pilihan</h2>
@@ -173,30 +177,55 @@ footer .copy{border-top:1px solid rgba(248,245,240,.15);padding-top:20px;font-si
     <div class="filters" role="group" aria-label="Filter kategori menu">
       <button class="chip" data-filter="all" aria-pressed="true">Semua</button>
       <button class="chip" data-filter="botolan" aria-pressed="false">Botolan</button>
-      <button class="chip" data-filter="signature" aria-pressed="false">Signature</button>
+      <button class="chip" data-filter="coffee" aria-pressed="false">Coffee</button>
       <button class="chip" data-filter="non-coffee" aria-pressed="false">Non-Coffee</button>
+      <button class="chip" data-filter="tambahan" aria-pressed="false">Tambahan</button>
     </div>
-    <div class="grid-menu">
-      <article class="item" data-cat="signature">
-        <span class="tag">Favorit</span><h3>Kopi Susu Gula Aren</h3>
-        <p>Espresso, susu segar, dan gula aren. Manis yang pas.</p><div class="price">Rp13.000</div>
-      </article>
-      <article class="item" data-cat="botolan">
-        <span class="tag">Botolan</span><h3>Kopi Susu Botolan</h3>
-        <p>Dibawa pulang atau dibagi bersama. Siap diminum dingin.</p><div class="price">Rp25.000</div>
-      </article>
-      <article class="item" data-cat="signature">
-        <span class="tag">Signature</span><h3>Signature Latte</h3>
-        <p>Latte racikan kami dengan rasa karamel yang lembut.</p><div class="price">Rp20.000</div>
-      </article>
-      <article class="item" data-cat="signature">
-        <span class="tag">Manual Brew</span><h3>Manual Brew</h3>
-        <p>Seduh tangan, rasa bersih. Tanyakan biji yang tersedia hari ini.</p><div class="price">Rp18.000</div>
-      </article>
-      <article class="item" data-cat="non-coffee">
-        <span class="tag">Non-Coffee</span><h3>Cokelat Dingin</h3>
-        <p>Cokelat pekat dan susu, untuk yang tidak minum kopi.</p><div class="price">Rp15.000</div>
-      </article>
+    <div class="board">
+      <section class="group" data-cat="botolan" aria-label="Botolan">
+        <h3>Botolan</h3><p class="sub">Siap dibawa pulang atau dibagi bersama.</p>
+        <ul>
+          <li><span class="n">Kopi Susu Botolan 500 ml</span><span class="d"></span><span class="p">Rp56.000</span></li>
+          <li><span class="n">Kopi Susu Botolan 1 Liter</span><span class="d"></span><span class="p">Rp80.000</span></li>
+        </ul>
+      </section>
+      <section class="group" data-cat="coffee" aria-label="Coffee">
+        <h3>Coffee</h3><p class="sub">Racikan kopi harian kami.</p>
+        <ul>
+          <li><span class="n">Americano</span><span class="d"></span><span class="p">Rp13.000</span></li>
+          <li><span class="n">Americano Pitch</span><span class="d"></span><span class="p">Rp15.000</span></li>
+          <li><span class="n">Kopi Susu</span><span class="d"></span><span class="p">Rp16.000</span></li>
+          <li><span class="n">Kopi Susu Gula Aren</span><span class="d"></span><span class="p">Rp20.000</span></li>
+          <li><span class="n">Vanila Kopi</span><span class="d"></span><span class="p">Rp20.000</span></li>
+          <li><span class="n">Salted Caramel Kopi</span><span class="d"></span><span class="p">Rp20.000</span></li>
+          <li><span class="n">Butterscotch Kopi</span><span class="d"></span><span class="p">Rp20.000</span></li>
+          <li><span class="n">Pistachio Kopi</span><span class="d"></span><span class="p">Rp20.000</span></li>
+        </ul>
+      </section>
+      <section class="group" data-cat="non-coffee" aria-label="Non-Coffee">
+        <h3>Non-Coffee</h3><p class="sub">Untuk yang tidak minum kopi.</p>
+        <ul>
+          <li><span class="n">Susu Creamy</span><span class="d"></span><span class="p">Rp13.000</span></li>
+          <li><span class="n">Aren Susu</span><span class="d"></span><span class="p">Rp15.000</span></li>
+          <li><span class="n">Vanila Milk</span><span class="d"></span><span class="p">Rp18.000</span></li>
+          <li><span class="n">Strawberry Milk</span><span class="d"></span><span class="p">Rp18.000</span></li>
+          <li><span class="n">Pistachio Milk</span><span class="d"></span><span class="p">Rp18.000</span></li>
+          <li><span class="n">Butterscotch Milk</span><span class="d"></span><span class="p">Rp18.000</span></li>
+          <li><span class="n">Mango Milk</span><span class="d"></span><span class="p">Rp18.000</span></li>
+          <li><span class="n">Strawberry Pitch</span><span class="d"></span><span class="p">Rp15.000</span></li>
+          <li><span class="n">Mango Pitch</span><span class="d"></span><span class="p">Rp15.000</span></li>
+          <li><span class="n">Red Velvet</span><span class="d"></span><span class="p">Rp18.000</span></li>
+        </ul>
+      </section>
+      <section class="group" data-cat="tambahan" aria-label="Tambahan">
+        <h3>Tambahan</h3><p class="sub">Teman nongkrong.</p>
+        <ul>
+          <li><span class="n">Leminerale</span><span class="d"></span><span class="p">Rp5.000</span></li>
+          <li><span class="n">Pop Mie Ayam</span><span class="d"></span><span class="p">Rp10.000</span></li>
+          <li><span class="n">Pop Mie Soto</span><span class="d"></span><span class="p">Rp10.000</span></li>
+          <li><span class="n">Pop Mie Pedas Dower</span><span class="d"></span><span class="p">Rp11.000</span></li>
+        </ul>
+      </section>
     </div>
     <p class="note">Harga dan ketersediaan dapat berubah. Tanyakan menu terbaru lewat Instagram atau WhatsApp.</p>
   </div>
@@ -274,7 +303,7 @@ document.getElementById("yr").textContent = new Date().getFullYear();
 
 /* Filter kategori menu */
 const chips = document.querySelectorAll(".chip");
-const items = document.querySelectorAll(".item");
+const items = document.querySelectorAll(".group");
 chips.forEach(chip => chip.addEventListener("click", () => {
   chips.forEach(c => c.setAttribute("aria-pressed", c === chip));
   const f = chip.dataset.filter;
